@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Predicting crime hotspots with machine learning" name="description"/>
+<link href="https://adaj.github.io/predspot-docs/contributing/" rel="canonical"/>
+<link href="../changelog/" rel="prev"/>
+<link href="../citing/" rel="next"/>
+<link href="../assets/brand/predspot.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>Contributing - Predspot</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
+<link href="../assets/_mkdocstrings.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../stylesheets/predspot.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="custom" data-md-color-primary="custom" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#contributing">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Predspot" class="md-header__button md-logo" data-md-component="logo" href=".." title="Predspot">
+<img alt="logo" src="../assets/brand/predspot.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Predspot
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Contributing
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="custom" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="custom" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<div class="ps-links">
+<a href="https://adaj.github.io/predspot/">Project site</a>
+<a class="ps-btn ps-btn--go" href="https://adaj.github.io/predspot-dashboard/">Open the dashboard</a>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../getting-started/installation/">
+          
+  
+  
+  Getting started
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../guide/concepts/">
+          
+  
+  
+  User guide
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../examples/natal/">
+          
+  
+  
+  Examples
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../api/predspot/">
+          
+  
+  
+  API reference
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../changelog/">
+          
+  
+  
+  Project
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Predspot" class="md-nav__button md-logo" data-md-component="logo" href=".." title="Predspot">
+<img alt="logo" src="../assets/brand/predspot.svg"/>
+</a>
+    Predspot
+  </label>
+<div class="md-nav__source">
+<div class="ps-links">
+<a href="https://adaj.github.io/predspot/">Project site</a>
+<a class="ps-btn ps-btn--go" href="https://adaj.github.io/predspot-dashboard/">Open the dashboard</a>
+</div>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+<span class="md-status md-status--encrypted"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/installation/">
+<span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/quickstart/">
+<span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/concepts/">
+<span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/data/">
+<span class="md-ellipsis">
+    
+  
+    Data and study areas
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/mapping/">
+<span class="md-ellipsis">
+    
+  
+    Grids and mapping
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/features/">
+<span class="md-ellipsis">
+    
+  
+    Feature engineering
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/modelling/">
+<span class="md-ellipsis">
+    
+  
+    Models and baselines
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/evaluation/">
+<span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/comparing/">
+<span class="md-ellipsis">
+    
+  
+    Comparing methods
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../guide/dashboards/">
+<span class="md-ellipsis">
+    
+  
+    Reports and dashboards
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../examples/natal/">
+<span class="md-ellipsis">
+    
+  
+    Predspot end to end: crime hotspots for Natal, Brazil
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../examples/evaluation/">
+<span class="md-ellipsis">
+    
+  
+    Evaluating hotspot forecasts against real events
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../examples/features/">
+<span class="md-ellipsis">
+    
+  
+    Feature blocks: beyond lags
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/predspot/">
+<span class="md-ellipsis">
+    
+  
+    predspot
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/dataset_preparation/">
+<span class="md-ellipsis">
+    
+  
+    dataset_preparation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/crime_mapping/">
+<span class="md-ellipsis">
+    
+  
+    crime_mapping
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/feature_engineering/">
+<span class="md-ellipsis">
+    
+  
+    feature_engineering
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/ml_modelling/">
+<span class="md-ellipsis">
+    
+  
+    ml_modelling
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/learned_kernel/">
+<span class="md-ellipsis">
+    
+  
+    learned_kernel
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/evaluation/">
+<span class="md-ellipsis">
+    
+  
+    evaluation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/baselines/">
+<span class="md-ellipsis">
+    
+  
+    baselines
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/report/">
+<span class="md-ellipsis">
+    
+  
+    report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/datasets/">
+<span class="md-ellipsis">
+    
+  
+    datasets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/synthetic/">
+<span class="md-ellipsis">
+    
+  
+    synthetic
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/pipeline/">
+<span class="md-ellipsis">
+    
+  
+    pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api/utilities/">
+<span class="md-ellipsis">
+    
+  
+    utilities
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../changelog/">
+<span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary" style="display:none !important">vL5zJyDGo8vEJ+Eyzjs23Q==;pLvZazqF9OIUn9DNIt5PrOtXEBbLB+BjsPiu23vYp676hcMVwUjbTrEOVSwO+laxExtI2GI4xaKjCqVG7UczTQ9Au7tNUnYxcH0+KnkH6b4eYP1XGk4JkucTumsqRD1XBQHtZ5WXGKKMcgFr+0ZVVBqm9tnOYxoolcq6rDjGco4Kub+IxypR1Zsb1fdzCm5EhTpr0XaQ5qyLaTbhCqFslXy7LEPPInao3KQFZWGra0RGRJKZmRXk5HrpKfZl9/d1h32HIfAIzD+2hOqQFyOh4I6hfNZy7LjsXhuOK5EplStdqEzr7AX3xahhJQPwziIKYML7t8ko08TWoMt5ovLMRMQt0oA8PFrDuYd/UhPveGVopmh7aUhPOfGTwZYbPDfBgsuGrXPcx573UCD7Zcdy4wb+rQzNuLuRhZ07UFlnNUNEJAHf8CzAMKepVv2pHveKmpaUoYDSG+upbYaCEmtpKI5egmtW7N8HLn6t8MxEf1eMiBqFTMjvD1E6j5oD1zeFAGKkck0fK8X+PtvsKk2g2wRGgHzWqbqHKd8kbhQSqeAxLYPqGtiTkog+jzbkzaMhRO5fwGYODSUimMYs7mMppY3tyA577n7WjcviqH4PnHobZbf0iHs/KjUWXus6uU8gLMHs7WGCT0R+MbQmwmdz+GASzphMbp2mu8Gw5TmogmnOOJ9I/5TxBty4EXum6DzFvUIKLlNKlUAPh3WMpa8RnzGgzux16seHvw14/RQe65Ta6PcG8434ClAzs12sQu7CmGdWvXrQ06yJh1YqN6ckjPP/4YvjuLC5WpSQWN59SsGNI5SPF144ApWLD4KxjxngEtVnZDGLZ7gnsyNnJvRyRUuLewgmxtkz5dGp0DpNjFbS/NfOKjZD7J1sjdAbPx4n92fgL32IFEkfCMHOkGRi2WOqZ5YiJQtRi4n/odP/v0xlsbuHMNzF1axehtZFEyd+3ZGdoRIAElDP3nwVFtBncxbP9ARBJANonDQg3cSafRrwEbJEnwi0usAnFF/L1dgAPsvQUs6uHxaqa+MIz5CFBwez6ZxKHeh0l2hlK1KEODQRwj7lIZ7XBCix0JDdvPSu9Waog774MsxsESXlLhLslChEKIoI+Ml6phSBKWogB1LCwrfcjIeyvrravtJucn7bYoGnPfXskwVsOee1zQdic+HEZR3c5/7d4PWnNSmNskjSjgba5stkxj/QQjZKh6GNMBGS0L0X0FWVsyD+nWOVRL6n/9kV7133MyDhEkfGTS92usUlp9MD6QlbpIgdAVLJ/Dw3Sdp52NLNIlxlwldIKt5/2CylGstMSJ4/IDzqNV4=</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../citing/">
+<span class="md-ellipsis">
+    
+  
+    Citing Predspot
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary" style="display:none !important">j38BS3mHXuEEah/8uWDyqg==;Jjf3leJzr2Igob2lwHWhih3K9zjTq+M06BpOMTfrwMCeo0w0aZJibxSsFqVqP8iEZia4fY56IyDG3CZFdGu2z+GsP3ooh5ZHvjO5qRoMDiNRY+tFRjT3MuFlbDyqMCsUFHE5zrMg/8qPbUCQcbA0vDVD6Q7yZWYXECsiMmTpyaL4POGKqnY1pivcxis++52rvisdycfKYjNNAzLTe1Drb26PpHTevjM1aTn06SrIqGeRG8Oiwzr1ZVeEovZTYQiYgpUoHyC+r2BghO4iRsbdZjgM/fCWAYCTOzgYpOKWl1mN1u+SBjQcLEx10cAlF0ItQ/cE/bPdFjkebm8TBSnZzj+AAMxCPOph+Ram1zzDRk/Uq2bikBmeukNYTTNBFbGhlMWNMKHT4iGUMyWw6azNd3/gxKmG9xZftWWoqleEepUr3uHbMHNnHBjrlGW4HEqdf+H6b8d/3qFhao+G10G9xw9TegOPwj6AZ4mMkq3JwebRnhVt7S8mSKLE347f2cj5oo1Uo8FkWaESeneASf0ruAFxniqhHrCsG76iwmQA6QfR+LKnxqVMRjatX9tzEzcqQhdPxTbuzACv2mHiLs6XtDz9IEFy3rsiq35ej1UCIiBSjVCXbFAnPL98rC+SoY1G4H9VgAMZw9gGXFfBoZQrnU9IoXdQN+HgcxbnrQQW8dlqyWTbWkAzdsI8ualN4aSl95msTMHTuOUMTOhdCHmgR1dtIp9Rgp8YH51bi3QlMb/PGr5X7/c45q+XNyCg0fDF2i3DWGrPJpChSsrMUnSamOBNEpUmzuc7QcyyJSHrFi+CjUknJNTv+2iCW5t+76pQEHbTfjCmPCX08CSp8vKL3dtU4OfWBfYgZZAx+0q9z5wMxs8E7vIbmdTRcaY/GlezogqtLd56CUdIXUuvNj/lGuBuooEuPuTpx70Sb4SZYMzufddDVTfp/I9wLmN4hqjtu4UW9pECUQPbRtqV+CqV+oDAx6GVvfZ2y/l/XbfjKXBNKTT9nrcMF2Slb/adQBYAcl8Kmu4NqEd+dhByoCTck3lGl9wTRTmQiKmphhbFqME9nhJ0hQ9G76a/KPgD5ieIjn2zd+gZYi1ON7k3yjT8CYuIaZ7SRNoS7laAkjV+oBPKZQT12QShCqbgaGSP1o3fzf6mE7jXxXQS10kTJYMwrOiB7JXl6G/6GlaGxYDwAnAbbKdZQL058z/QUFLQUHixReSUGyvmPVOzHWHm77f/AhaLeAYogTkWQfwmGA71bsw8I177vI+bUOrFEA5OIdWYFbc4YwNMv4FCxYWOwnxwWHecTjUFYbN2jazNoOtR6tQ=</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<div id="mkdocs-encrypted-content" style="display:none">dEKr3qFAAqWEvUkqCJcMog==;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</div>
+<div id="mkdocs-decrypted-content" style="display:none">
+<form class="md-content__inner md-typeset" id="mkdocs-decrypt-form">
+<h1>Sign in to read this page</h1>
+<p>Predspot is proprietary software of UFRN and this documentation is restricted. To request access or a licence, write to adelson.araujo@imd.ufrn.br.</p>
+<input class="md-input" id="mkdocs-content-user" placeholder="User" type="text"/>
+<input class="md-input" id="mkdocs-content-password" placeholder="Password" type="password"/>
+<button class="md-button md-button--primary" id="mkdocs-decrypt-button">Sign in</button>
+<p id="mkdocs-decrypt-msg"></p>
+</form>
+</div>
+<script type="text/javascript">
+var encryptcontent_id = "encryptcontent_1";
+var encryptcontent_path = "predspot-docs/contributing/";
+var decryption_failure_message = "Wrong user or password.";
+var encryptcontent_keystore = ["p7PZDaMJX0yBl5Kn3FTUjQ==;CqqMhPT5lUl/xrHFq7BtzZ3kkWs/ScrOgraHv2d0LyIBuiN5lmzfx98Lv0ZrsU299wRkVg8mrh7kh7qs1eqYsOoI2q9WaineRpbXhskbXtj20kRHgwYQfHZQ23wHaPCJ;cDg0qZXjP0ZDcD/ZwTtyjw==;jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg="];
+var encryptcontent_obfuscate = 0;
+
+const encryptcontent_event = new Event("encryptcontent_event");
+var encryptcontent_done = false;
+</script>
+<script type="module">
+if (!window.hasOwnProperty("init_decryptor")) {
+    import("../assets/javascripts/decrypt-contents.js");
+} else {
+    init_decryptor();
+}
+</script>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Changelog" class="md-footer__link md-footer__link--prev" href="../changelog/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                Changelog
+              </div>
+</div>
+</a>
+<a aria-label="Next: Citing Predspot" class="md-footer__link md-footer__link--next" href="../citing/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Citing Predspot
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="ps-foot">
+<img alt="Instituto Metrópole Digital" height="44" src="../assets/brand/imd.svg" width="231"/>
+<div>
+<p>Copyright © 2018-2026 Adelson Dias de Araújo, Nélio Cacho and UFRN. Proprietary (1.0.0 and earlier: BSD 3-Clause).</p>
+<p><a href="https://adaj.github.io/predspot/">Project site</a> <a href="https://adaj.github.io/predspot-dashboard/">Dashboard</a> <a href="mailto:adelson.araujo@imd.ufrn.br?subject=Predspot">adelson.araujo@imd.ufrn.br</a></p>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script data-mkdocs-jupyter-mathjax='{"url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js", "version": 4}'>
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
